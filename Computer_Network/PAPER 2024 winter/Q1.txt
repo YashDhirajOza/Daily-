@@ -1,0 +1,41 @@
+Define delay, lodd and throughput in the context of packet switching networks
+
+Answer : In packer switching networks such as internet data is broken down into small units called packects 
+which are routed independently from source to destination throuhg a serires of intermediate nodes like routers and switch 
+
+deplay refers to the total time a packet takes to travel from the sender to the receiver 
+
+this is a critical performance metrix because it directly impacts the responsiveness of applicaiton such as web browsing etc 
+
+delay is not a single valse but sum of several componenets that occur at different stages of the paclets journey 
+
+these componenets are additive and can vary based on network conditions hardware capabilities and traffic load 
+
+so this point we can say that the proper defination of the deplay is the total time a packet takes to travel from the sender to the recevier 
+
+deplay= processing delay + queuing deplay + transmisson deplay + propagation deplay 
+
+processing deplay = it is the layer in which packet is checked its header is checked , perform error checking 
+
+queuing delay = waiting time before getting sent from the sender node 
+
+transmission delay = this is the time needed to push all the bits of the packet onto transmission layer 
+it also divides the packets
+
+propagation deplay = this is the time taken by packet to get to the revecier node , usually it travells at the speed of light in 
+fiber optics 
+
+
+loss in packet switching networks 
+proper defination :- when one or more packets fail to reach thier destination in a packet switching network   
+unlike circuit switching ( where path is fixed so there is no loss ) packer switchin relier on shared reesource making losss inevitable under cetain consitions loss 
+effets reliability and requires mechanism like retransmission like tcp to recover which can lead to addition delay 
+
+packet loss mainly due to 
+buffer overflow :- routers have a finite buffer to hodl packets waiting for transmission if packets arrive faster then they can be processed or forwared 
+the buffer fills up and incoming packets are dropped 
+
+transmission errors :- packets can be corrupted due to noise interference a bit errors on the physical medium  
+
+network failur or routing issues : -rare isuue but possible when link are not correct 
+
