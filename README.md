@@ -1,80 +1,30 @@
----
-base_model: sentence-transformers/all-MiniLM-L6-v2
-datasets:
-- s2orc
-- flax-sentence-embeddings/stackexchange_xml
-- ms_marco
-- gooaq
-- yahoo_answers_topics
-- code_search_net
-- search_qa
-- eli5
-- snli
-- multi_nli
-- wikihow
-- natural_questions
-- trivia_qa
-- embedding-data/sentence-compression
-- embedding-data/flickr30k-captions
-- embedding-data/altlex
-- embedding-data/simple-wiki
-- embedding-data/QQP
-- embedding-data/SPECTER
-- embedding-data/PAQ_pairs
-- embedding-data/WikiAnswers
-language: en
-library_name: sentence-transformers
-license: apache-2.0
-pipeline_tag: sentence-similarity
-tags:
-- sentence-transformers
-- feature-extraction
-- sentence-similarity
-- transformers
-- llama-cpp
-- gguf-my-repo
+# Daily code: AI agents, Go services and computer science notes
+
+What I learn, one file at a time. Some of it is polished, some of it is a question I had at midnight.
+
+## Best places to start
+
+| Project | What it is |
+|---|---|
+| [`url-shortener/`](url-shortener) | A URL shortener in Go with Gin, PostgreSQL and Redis, split into handlers, services and middleware |
+| [`firewall/`](firewall) | A TCP gate in Go that lets you in with a one-time QR code (SHA-256). A sketch, and not real security |
+| [`Https-Simple-Server/`](Https-Simple-Server) | The same web server before and after goroutines |
+| [`Email-verifier/`](Email-verifier) | Checks an email address in three steps: syntax, domain, mail server |
+| [`Vector-Searching/`](Vector-Searching) | Store and search embeddings in Qdrant, from Go and Python |
+
+## By topic
+
+- **AI agents and chains (LangChain):** [`first_agent.py`](first_agent.py), [`second_agent.py`](second_agent.py), [`third_agent.py`](third_agent.py), [`parallel_chain.py`](parallel_chain.py), [`conditional_chain_agent.py`](conditional_chain_agent.py), [`SIMPLE_QA_pdf.py`](SIMPLE_QA_pdf.py)
+- **Machine learning:** decision trees and logistic regression in notebooks, and hand tracking in [`handcontorl-v1.ipynb`](handcontorl-v1.ipynb)
+- **Speech:** Hindi text to speech in [`wokring_1_hindi_tts.ipynb`](wokring_1_hindi_tts.ipynb)
+- **Concurrency:** the dining philosophers in [Go](Philosopher.go) and [Java](Philosopher.java)
+- **Same exercise, three languages:** the `Q` folders, in Go, Java and Lua
+- **Notes:** [operating systems](OS-1.md), and [computer networks](Computer_Network)
+
+## Good to know
+
+The AI scripts need your own key in a `.env` file. Files are kept as I wrote them, so a few early ones do not run. The language model file `all-minilm-l6-v2-q8_0.gguf` is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), Apache 2.0 licensed. The PDF files belong to their authors.
+
 ---
 
-# huoxu/all-MiniLM-L6-v2-Q8_0-GGUF
-This model was converted to GGUF format from [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) using llama.cpp via the ggml.ai's [GGUF-my-repo](https://huggingface.co/spaces/ggml-org/gguf-my-repo) space.
-Refer to the [original model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) for more details on the model.
-
-## Use with llama.cpp
-Install llama.cpp through brew (works on Mac and Linux)
-
-```bash
-brew install llama.cpp
-
-```
-Invoke the llama.cpp server or the CLI.
-
-### CLI:
-```bash
-llama-cli --hf-repo huoxu/all-MiniLM-L6-v2-Q8_0-GGUF --hf-file all-minilm-l6-v2-q8_0.gguf -p "The meaning to life and the universe is"
-```
-
-### Server:
-```bash
-llama-server --hf-repo huoxu/all-MiniLM-L6-v2-Q8_0-GGUF --hf-file all-minilm-l6-v2-q8_0.gguf -c 2048
-```
-
-Note: You can also use this checkpoint directly through the [usage steps](https://github.com/ggerganov/llama.cpp?tab=readme-ov-file#usage) listed in the Llama.cpp repo as well.
-
-Step 1: Clone llama.cpp from GitHub.
-```
-git clone https://github.com/ggerganov/llama.cpp
-```
-
-Step 2: Move into the llama.cpp folder and build it with `LLAMA_CURL=1` flag along with other hardware-specific flags (for ex: LLAMA_CUDA=1 for Nvidia GPUs on Linux).
-```
-cd llama.cpp && LLAMA_CURL=1 make
-```
-
-Step 3: Run inference through the main binary.
-```
-./llama-cli --hf-repo huoxu/all-MiniLM-L6-v2-Q8_0-GGUF --hf-file all-minilm-l6-v2-q8_0.gguf -p "The meaning to life and the universe is"
-```
-or 
-```
-./llama-server --hf-repo huoxu/all-MiniLM-L6-v2-Q8_0-GGUF --hf-file all-minilm-l6-v2-q8_0.gguf -c 2048
-```
+By [Yash Oza](https://yash-oza.vercel.app), data science student in Ahmedabad. More: [projects](https://yash-oza.vercel.app/projects/) · [GitHub](https://github.com/YashDhirajOza)
